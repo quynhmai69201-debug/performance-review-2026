@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Performance Review 2026 — Nguyễn Quỳnh Mai</title>
+<style>
+  :root {
+    --navy: #0f172a;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .layout {
+    display: flex;
+    max-width: 1260px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* Sidebar TOC */
+  .sidebar {
+    width: 270px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 28px 20px;
+    background: #ffffff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .toc-brand {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .toc-brand-title { font-size: 16px; font-weight: 800; color: var(--navy); }
+  .toc-brand-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .toc-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--muted); margin-bottom: 10px; padding-left: 10px;
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .toc-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 9px;
+    text-decoration: none; color: #334155; font-size: 13.5px; font-weight: 500;
+    transition: all 0.15s;
+  }
+  .toc-link:hover { background: #f1f5f9; color: var(--navy); }
+  .toc-link.active { background: var(--blue-soft); color: var(--blue); font-weight: 700; }
+  .toc-num {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: #f1f5f9; color: var(--muted);
+    font-size: 11.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .toc-link.active .toc-num { background: var(--blue); color: #fff; }
+  .sidebar-footer { padding-top: 16px; border-top: 1px solid var(--border); }
+  .print-btn {
+    width: 100%; padding: 10px 14px; background: var(--navy); color: #fff;
+    border: none; border-radius: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .print-btn:hover { background: #1e293b; }
+  .hint-text { font-size: 11.5px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+  /* Main Content */
+  .main { flex: 1; padding: 36px 46px 80px; min-width: 0; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+    color: #fff; border-radius: 18px; padding: 38px 42px; margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.24); padding: 5px 14px;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.6px; text-transform: uppercase;
+  }
+  .hero h1 { font-size: 34px; font-weight: 800; margin-top: 14px; letter-spacing: -0.5px; line-height: 1.2; }
+  .hero-meta { margin-top: 10px; font-size: 15px; color: #cbd5e1; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pill { background: rgba(255,255,255,0.14); padding: 5px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+
+  /* Sections */
+  section.block {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 30px; margin-bottom: 24px;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+    scroll-margin-top: 24px;
+  }
+  .sec-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1.5px solid #f1f5f9;
+  }
+  .sec-badge {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: var(--blue-soft); color: var(--blue);
+    font-weight: 800; font-size: 14px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .sec-title { font-size: 21px; font-weight: 800; color: var(--navy); }
+  .sec-sub { font-size: 13px; color: var(--muted); margin-top: 1px; }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .kpi-box {
+    background: #f8fafc; border: 1px solid var(--border);
+    border-top: 3.5px solid var(--blue); border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi-box.green { border-top-color: var(--emerald); }
+  .kpi-box.amber { border-top-color: var(--amber); }
+  .kpi-box.navy { border-top-color: var(--navy); }
+  .kpi-box.purple { border-top-color: #7c3aed; }
+  .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .kpi-val { font-size: 25px; font-weight: 800; color: var(--navy); margin: 5px 0; }
+  .kpi-box.green .kpi-val { color: var(--emerald); }
+  .kpi-box.amber .kpi-val { color: var(--amber); }
+  .kpi-box.purple .kpi-val { color: #7c3aed; }
+  .kpi-desc { font-size: 13px; color: #475569; line-height: 1.45; }
+
+  .sub-card {
+    background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .sub-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+
+  /* Article Top 3 Cards */
+  .art-card {
+    background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; display: flex; flex-direction: column;
+    justify-content: space-between; gap: 12px; transition: border-color 0.15s;
+  }
+  .art-card:hover { border-color: var(--blue); }
+  .art-rank {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700; color: var(--blue);
+  }
+  .art-views { font-size: 26px; font-weight: 800; color: var(--emerald); margin: 4px 0; }
+  .art-title { font-size: 14.5px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+  .art-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 13px; font-weight: 600; color: var(--blue); text-decoration: none;
+  }
+  .art-link:hover { text-decoration: underline; }
+
+  /* Event Cards */
+  .event-card {
+    background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; text-align: center;
+  }
+  .event-card.host { background: var(--emerald-soft); border-color: #a7f3d0; }
+  .event-card.top { background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); border: 1.5px solid var(--emerald); }
+  .event-title { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .event-rev { font-size: 22px; font-weight: 800; color: var(--navy); margin: 8px 0 6px; }
+  .event-card.top .event-rev { color: var(--emerald); }
+
+  /* Callouts */
+  .callout {
+    background: var(--blue-soft); border-left: 4px solid var(--blue);
+    border-radius: 10px; padding: 13px 16px; font-size: 14px; color: #1e3a8a; margin-bottom: 16px;
+  }
+  .callout.green { background: var(--emerald-soft); border-left-color: var(--emerald); color: #065f46; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px; }
+  th {
+    text-align: left; padding: 10px 12px; background: #f8fafc;
+    color: var(--muted); font-weight: 700; font-size: 12px;
+    text-transform: uppercase; border-bottom: 2px solid var(--border);
+  }
+  td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  tr.total-row td { background: #f8fafc; font-weight: 800; border-top: 2px solid #cbd5e1; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .center { text-align: center; }
+
+  .tag {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700;
+  }
+  .tag.green { background: var(--emerald-soft); color: var(--emerald); }
+  .tag.blue { background: var(--blue-soft); color: var(--blue); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .tag.rose { background: var(--rose-soft); color: var(--rose); }
+  .tag.gray { background: #e2e8f0; color: #475569; }
+
+  /* Lists */
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  ul.clean li { position: relative; padding-left: 18px; color: #334155; }
+  ul.clean li::before { content: "•"; position: absolute; left: 2px; color: var(--blue); font-weight: 900; }
+  ul.clean li strong { color: var(--navy); }
+
+  /* Funnel */
+  .funnel { display: flex; flex-direction: column; gap: 8px; }
+  .funnel-step {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border-radius: 9px; background: #ffffff;
+    border: 1px solid var(--border); font-size: 14px;
+  }
+  .funnel-step.win { background: var(--emerald-soft); border-color: #a7f3d0; }
+  .funnel-step .val { font-size: 16px; font-weight: 800; }
+  .funnel-step.win .val { color: var(--emerald); }
+
+  /* Doc link card */
+  .doc-item {
+    background: #ffffff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 16px; margin-bottom: 10px; font-size: 14px;
+  }
+  .doc-item a {
+    display: inline-block; margin-top: 5px; color: var(--blue);
+    text-decoration: none; font-weight: 600; font-size: 13px;
+  }
+  .doc-item a:hover { text-decoration: underline; }
+
+  /* Interactive 2027 Goal Calculator */
+  .goal-row {
+    display: grid;
+    grid-template-columns: 1fr 115px 125px;
+    gap: 10px;
+    align-items: center;
+    padding: 9px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+  }
+  .goal-row.head {
+    background: transparent; border: none; padding: 2px 12px 4px;
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .goal-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: right;
+    background: #fef9c3;
+    outline: none;
+  }
+  .goal-input:focus { border-color: var(--blue); background: #fef08a; }
+  .goal-monthly {
+    text-align: right;
+    font-weight: 800;
+    color: var(--blue);
+    font-size: 13.5px;
+    background: var(--blue-soft);
+    padding: 6px 10px;
+    border-radius: 7px;
+  }
+
+  /* Editable */
+  [contenteditable="true"] {
+    background: #fef9c3; padding: 1px 6px; border-radius: 4px;
+    border-bottom: 1px dashed #ca8a04; cursor: text; outline: none;
+  }
+  [contenteditable="true"]:focus { background: #fef08a; }
+
+  @media (max-width: 960px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+    .main { padding: 24px 18px 60px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .sidebar { display: none !important; }
+    .main { padding: 0; }
+    section.block { break-inside: avoid; box-shadow: none; }
+    [contenteditable="true"], .goal-input { background: transparent; border: 1px solid #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- MỤC LỤC BÊN TRÁI -->
+  <aside class="sidebar">
+    <div>
+      <div class="toc-brand">
+        <div class="toc-brand-title">Performance Review 2026</div>
+        <div class="toc-brand-sub">Nguyễn Quỳnh Mai · HR1VN</div>
+      </div>
+
+      <div class="toc-label">Mục lục báo cáo</div>
+      <ul class="toc-list" id="toc">
+        <li><a class="toc-link active" href="#s1"><span class="toc-num">1</span>Tổng quan năm 2026</a></li>
+        <li><a class="toc-link" href="#s2"><span class="toc-num">2</span>Content Website (3 Brand)</a></li>
+        <li><a class="toc-link" href="#s3"><span class="toc-num">3</span>Điểm nhấn Content cá nhân</a></li>
+        <li><a class="toc-link" href="#s4"><span class="toc-num">4</span>Social Media &amp; Inbox</a></li>
+        <li><a class="toc-link" href="#s5"><span class="toc-num">5</span>Tuyển dụng (Headhunt)</a></li>
+        <li><a class="toc-link" href="#s6"><span class="toc-num">6</span>Sales Online &amp; Đóng góp</a></li>
+        <li><a class="toc-link" href="#s7"><span class="toc-num">7</span>Sự kiện &amp; Trường học</a></li>
+        <li><a class="toc-link" href="#s8"><span class="toc-num">8</span>Kế hoạch &amp; Mục tiêu 2027</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="print-btn" style="background:var(--blue);margin-bottom:8px;" onclick="saveHtmlFile()">Lưu file HTML mới</button>
+      <button class="print-btn" onclick="window.print()">In / Lưu file PDF</button>
+      <div class="hint-text" id="saveStatus">Tự động lưu theo thời gian thực ✓</div>
+    </div>
+  </aside>
+
+  <!-- NỘI DUNG CUỘN DỌC -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+      <span class="hero-badge">Báo cáo hiệu suất công việc</span>
+      <h1>TỔNG KẾT CÔNG VIỆC NĂM 2026 &amp; KẾ HOẠCH 2027</h1>
+      <div class="hero-meta"><strong>Nguyễn Quỳnh Mai</strong> — Marketing Team Leader cum Assistant Manager · Kỳ báo cáo: 01/2026 – 12/2026</div>
+      <div class="hero-pills">
+        <span class="pill">HR1 Holdings</span>
+        <span class="pill">HR1 Jobs</span>
+        <span class="pill">HR1 Tech</span>
+      </div>
+    </div>
+
+    <!-- MỤC 1: TỔNG QUAN -->
+    <section class="block" id="s1">
+      <div class="sec-head">
+        <span class="sec-badge">1</span>
+        <div>
+          <div class="sec-title">Tổng quan năm 2026</div>
+          <div class="sec-sub">Tình hình nhân sự thực tế &amp; các kết quả chính của Mai</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Tình hình nhân sự thực tế:</strong> Kế hoạch 2026 ban đầu lập cho <strong>4 người</strong> (Mai, Hà, Linh, Diệu). Thực tế <strong>Linh nghỉ sau 1 tháng</strong> (3 người gánh việc của 4 người suốt 11 tháng) và đến <strong>T12/2026 Hà nghỉ</strong> — nhưng team vẫn hoàn thành và vượt nhiều mục tiêu chính.
+      </div>
+
+      <!-- Hàng 1: 3 KPI chính -->
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="kpi-box">
+          <div class="kpi-label">Content Website</div>
+          <div class="kpi-val">323 bài</div>
+          <div class="kpi-desc"><strong>Nhiều nhất team</strong> (29,7%) · Tạo <strong>38% lượt xem (tuần 4)</strong> trên CRM &amp; giữ cả TOP 3 bài cao nhất năm.</div>
+        </div>
+        <div class="kpi-box green">
+          <div class="kpi-label">Doanh thu chốt trực tiếp</div>
+          <div class="kpi-val">38,3 Triệu</div>
+          <div class="kpi-desc"><strong>19,8 Triệu</strong> Headhunt (LOTUS GREENTECH) + <strong>18,5 Triệu</strong> từ 4 đơn Sales Online.</div>
+        </div>
+        <div class="kpi-box amber">
+          <div class="kpi-label">Sự kiện &amp; Trường học (EB)</div>
+          <div class="kpi-val">Host chính 3/4 đợt</div>
+          <div class="kpi-desc">Host chính 3/4 đợt HUTECH, kết nối ĐH Nguyễn Tất Thành, ĐH Mở, ĐH Công Thương &amp; các hoạt động nội bộ.</div>
+        </div>
+      </div>
+
+      <!-- Hàng 2: Tách riêng Hệ thống CV & Tài liệu -->
+      <div class="grid-2">
+        <div class="kpi-box navy">
+          <div class="kpi-label">Đóng góp CV cho hệ thống input</div>
+          <div class="kpi-val">254 CV</div>
+          <div class="kpi-desc">Gửi trực tiếp sang bộ phận nhập liệu hệ thống <code>input</code> trong năm 2026.</div>
+        </div>
+        <div class="kpi-box purple">
+          <div class="kpi-label">Tài liệu &amp; Data cho công ty</div>
+          <div class="kpi-val">2 Web hướng dẫn · 1.133 Data</div>
+          <div class="kpi-desc">Tự xây <strong>2 trang web hướng dẫn &amp; quy trình Sale Online</strong> dùng chung cho khách hàng và cả team.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 2: CONTENT WEBSITE -->
+    <section class="block" id="s2">
+      <div class="sec-head">
+        <span class="sec-badge">2</span>
+        <div>
+          <div class="sec-title">Content Website (3 Brand)</div>
+          <div class="sec-sub">Số bài viết, lượt xem bài viết trên CRM (4 tuần đầu) &amp; traffic đổ về Website (GA4)</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Brand</th>
+            <th class="center">Bài cả Team</th>
+            <th class="center">Bài của Mai</th>
+            <th class="num">Lượt xem bài viết trên CRM (Tuần 4)</th>
+            <th class="num">Traffic đổ về Website (Google Analytics 4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HR1 Holdings</strong></td>
+            <td class="center">710 bài</td>
+            <td class="center"><strong>216 bài</strong></td>
+            <td class="num">93.536 lượt <span style="color:var(--muted);">(Mai: 32.009)</span></td>
+            <td class="num"><strong>326.892 lượt xem</strong> <span class="tag green">+63,2%</span></td>
+          </tr>
+          <tr>
+            <td><strong>HR1 Jobs</strong></td>
+            <td class="center">190 bài</td>
+            <td class="center"><strong>55 bài</strong></td>
+            <td class="num">52.024 lượt <span style="color:var(--muted);">(Mai: 27.452)</span></td>
+            <td class="num"><strong>4.958.422 lượt xem</strong> <span class="tag green">+2.438%</span></td>
+          </tr>
+          <tr>
+            <td><strong>HR1 Tech</strong></td>
+            <td class="center">188 bài</td>
+            <td class="center"><strong>52 bài</strong></td>
+            <td class="num">63.177 lượt <span style="color:var(--muted);">(Mai: 19.778)</span></td>
+            <td class="num"><strong>1.431.981 lượt xem</strong> <span class="tag green">+542%</span></td>
+          </tr>
+          <tr class="total-row">
+            <td>TỔNG 3 BRAND</td>
+            <td class="center">1.088 bài</td>
+            <td class="center" style="color:var(--blue);">323 bài (29,7%)</td>
+            <td class="num" style="color:var(--emerald);">208.737 lượt (Mai: 79.239 — 38,0%)</td>
+            <td class="num" style="color:var(--blue);">6.717.295 lượt xem (~6,72 triệu)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="sub-card">
+          <h3>So sánh với kế hoạch 4 người</h3>
+          <ul class="clean">
+            <li>Team viết <strong>1.088 bài (~91 bài/tháng)</strong>, vượt kế hoạch 60–70 bài/tháng dù thiếu người.</li>
+            <li>Riêng Mai viết <strong>323 bài (~27 bài/tháng)</strong> — #1 team, tăng gấp <strong>2,7 lần</strong> so với cuối 2025.</li>
+          </ul>
+        </div>
+        <div class="sub-card">
+          <h3>Ghi chú 2 nguồn số liệu</h3>
+          <ul class="clean">
+            <li><strong>Cột CRM (Tuần 4):</strong> Lượt đọc của từng bài content mới trong 4 tuần đầu sau khi đăng web (lấy từ CRM).</li>
+            <li><strong>Cột GA4:</strong> Tổng traffic (lượt xem) đổ về toàn bộ website trên Google Analytics 4 của cả 3 brand.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 3: ĐIỂM NHẤN CONTENT CÁ NHÂN -->
+    <section class="block" id="s3">
+      <div class="sec-head">
+        <span class="sec-badge">3</span>
+        <div>
+          <div class="sec-title">Điểm nhấn Content cá nhân của Mai</div>
+          <div class="sec-sub">TOP 3 bài viết nhiều lượt xem nhất toàn team 2026 (CRM) &amp; Content Plan Holdings</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:12px;">TOP 3 bài viết nhiều lượt xem nhất toàn team 2026 (CRM — mốc 4 tuần · bấm để mở bài gốc)</h3>
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="art-card">
+          <div>
+            <div class="art-rank"><span class="tag green">TOP #1</span> HR1 Jobs · T2/2026</div>
+            <div class="art-views">12.113 lượt <span style="font-size:13px;font-weight:500;color:var(--muted);">/ 4 tuần</span></div>
+            <div class="art-title">Lương Cơ Sở 2026 Tăng Bao Nhiêu? Toàn Bộ Thay Đổi Cần Biết</div>
+          </div>
+          <a class="art-link" href="https://hr1jobs.com/vi/news/luong-co-so-2026-tang-bao-nhieu-toan-bo-thay-doi-can-biet-1380.html" target="_blank">Xem bài viết trên web ↗</a>
+        </div>
+
+        <div class="art-card">
+          <div>
+            <div class="art-rank"><span class="tag blue">TOP #2</span> HR1 Jobs · T1/2026</div>
+            <div class="art-views">4.036 lượt <span style="font-size:13px;font-weight:500;color:var(--muted);">/ 4 tuần</span></div>
+            <div class="art-title">Cách Tính Lương Hưu BHXH Tự Nguyện Mới Nhất 2026</div>
+          </div>
+          <a class="art-link" href="https://hr1jobs.com/vi/news/cach-tinh-luong-huu-bhxh-tu-nguyen-moi-nhat-2026-1356.html" target="_blank">Xem bài viết trên web ↗</a>
+        </div>
+
+        <div class="art-card">
+          <div>
+            <div class="art-rank"><span class="tag amber">TOP #3</span> HR1 Holdings · T1/2026</div>
+            <div class="art-views">2.100 lượt <span style="font-size:13px;font-weight:500;color:var(--muted);">/ 4 tuần</span></div>
+            <div class="art-title">Vietnam Labor Market 2026: Industry Structure and Emerging Skills</div>
+          </div>
+          <a class="art-link" href="https://hr1vietnam.com/en/news/vietnam-labor-market-2026-industry-structure-and-emerging-skills-1069.html" target="_blank">Xem bài viết trên web ↗</a>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <h3>Chủ động phụ trách &amp; xây kế hoạch mới cho HR1 Holdings</h3>
+        <ul class="clean">
+          <li><strong>Phụ trách chính mảng Holdings:</strong> Viết đều xuyên suốt năm với <strong>216 bài (~20 bài/tháng)</strong>.</li>
+          <li><strong>Chủ động xây dựng Content Plan thứ 2 cho Holdings (`Content Calendar HR1VN 2`)</strong> từ T8/2026: gồm <strong>5 trụ cột, 260 bài song ngữ Việt – Anh</strong> (đã hoàn thành 68%, riêng Mai trực tiếp phụ trách <strong>102 bài</strong>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MỤC 4: SOCIAL & INBOX -->
+    <section class="block" id="s4">
+      <div class="sec-head">
+        <span class="sec-badge">4</span>
+        <div>
+          <div class="sec-title">Social Media &amp; Khách hàng Inbox</div>
+          <div class="sec-sub">Tăng trưởng Followers 2026 vs. 2025, phân tích nguyên nhân &amp; chuyển đổi Inbox</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>Brand</th>
+                <th class="num">Facebook (2025 → 2026)</th>
+                <th class="num">LinkedIn (2025 → 2026)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>HR1 Holdings</strong></td>
+                <td class="num">2.700 → <strong>2.765</strong> <span class="tag green">+2,4%</span></td>
+                <td class="num">40.800 → <strong>42.183</strong> <span class="tag green">+3,4%</span></td>
+              </tr>
+              <tr>
+                <td><strong>HR1 Jobs</strong></td>
+                <td class="num">1.600 → <strong>1.597</strong> <span class="tag gray">-0,2%</span></td>
+                <td class="num">9.000 → <strong>8.698</strong> <span class="tag rose">-3,4%</span></td>
+              </tr>
+              <tr>
+                <td><strong>HR1 Tech</strong></td>
+                <td class="num">2.300 → <strong>2.317</strong> <span class="tag green">+0,7%</span></td>
+                <td class="num">4.200 → <strong>4.641</strong> <span class="tag green">+10,5%</span></td>
+              </tr>
+              <tr class="total-row">
+                <td>TỔNG 3 BRAND</td>
+                <td class="num">6.679 (+79)</td>
+                <td class="num" style="color:var(--emerald);">55.522 (+1.522)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-card">
+          <h3>Khách hàng nhắn tin hỏi dịch vụ (Inbox)</h3>
+          <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px;">
+            <span style="font-size:34px;font-weight:800;color:var(--blue);">48 Khách</span>
+            <span class="tag green">Cập nhật 28/12/2026 · Vượt KPI 20–30</span>
+          </div>
+          <ul class="clean">
+            <li><strong>Theo kênh:</strong> Zalo <strong>32</strong> (67%) · Facebook <strong>10</strong> (21%) · LinkedIn <strong>3</strong> · Website 2 · Threads 1.</li>
+            <li><strong>Chốt thành công 4 khách hàng:</strong> À Ơi Concept <em>(mua DV headhunt)</em>, Barsan Global Logistics <em>(ký HĐ)</em>, Formosa Taffeta VN, FinHelp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Phân tích vì sao tăng / giảm -->
+      <div class="sub-card">
+        <h3>Phân tích nguyên nhân tăng / giảm của 3 Brand (Mốc cuối 2025 → 12/2026 · 100% tự nhiên, không chạy ads)</h3>
+        <ul class="clean">
+          <li><strong>HR1 Holdings tăng ổn định (+1.383 LinkedIn, +65 FB):</strong> Brand có tần suất đăng bài đều và nhiều nhất năm (<strong>698 bài đẩy Social</strong>), kết hợp triển khai Content Plan 2 và độ phủ từ 4 đợt sự kiện hợp tác lớn.</li>
+          <li><strong>HR1 Tech tăng mạnh nhất (+10,5% LinkedIn, +441 followers):</strong> Dù lượng bài đăng tương đương, thậm chí ít hơn Jobs (<strong>185 bài</strong> so với 186 bài của Jobs), nhưng Tech có <strong>2–3 bài video / meme ăn viral</strong> giúp kéo lượng tiếp cận và lượt follow tự nhiên tăng vọt. <span contenteditable="true">[Gắn link bài video/meme viral nếu cần]</span></li>
+          <li><strong>HR1 Jobs giảm nhẹ trên LinkedIn (-3,4%) &amp; đi ngang Facebook (-0,2%):</strong> Tần suất đăng tương đương Tech (<strong>186 bài</strong>) nhưng chưa có bài video/meme tạo đột biến viral, chủ yếu đăng tin tuyển dụng &amp; bài chia sẻ đều và không chạy ads tăng follow.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MỤC 5: TUYỂN DỤNG (HEADHUNT) -->
+    <section class="block" id="s5">
+      <div class="sec-head">
+        <span class="sec-badge">5</span>
+        <div>
+          <div class="sec-title">Tuyển dụng (Headhunt &amp; Nhập CV hệ thống input)</div>
+          <div class="sec-sub">Đóng góp CV cho hệ thống input &amp; kết quả tự làm Headhunt</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="kpi-box green" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="kpi-label">CV gửi trực tiếp nhập hệ thống input</div>
+            <div class="kpi-val" style="font-size:36px;margin:10px 0;">254 CV</div>
+            <div class="kpi-desc" style="font-size:14px;">
+              Đóng góp trực tiếp nguồn hồ sơ ứng viên nhập vào hệ thống <code>input</code> trong năm 2026.
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);">
+            <em>Ghi chú 2027: Thống nhất theo dõi toàn bộ CV gửi input vào 1 link duy nhất để tổng kết cuối năm chính xác.</em>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3>Kết quả tự làm Headhunt của Mai</h3>
+          <div class="funnel">
+            <div class="funnel-step"><span>1. CV sent AH (Account Holder)</span><span class="val">25 CV</span></div>
+            <div class="funnel-step"><span>2. CV sent client <span class="tag blue">80%</span></span><span class="val">20 CV</span></div>
+            <div class="funnel-step"><span>3. Số buổi Phỏng vấn</span><span class="val">5 buổi</span></div>
+            <div class="funnel-step"><span>4. Offer Letter <span class="tag rose">1 ca gãy</span></span><span class="val">2 Offer</span></div>
+            <div class="funnel-step win"><span><strong>5. Chốt đơn — LOTUS GREENTECH</strong></span><span class="val">19.800.000 VNĐ</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 6: SALES ONLINE & ĐÓNG GÓP -->
+    <section class="block" id="s6">
+      <div class="sec-head">
+        <span class="sec-badge">6</span>
+        <div>
+          <div class="sec-title">Sales Online, Data &amp; Đóng góp tài liệu cho công ty</div>
+          <div class="sec-sub">4 đơn hàng HR1Jobs, data thu thập &amp; 2 trang web hướng dẫn dùng chung</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>Khách hàng (100% đã thanh toán)</th>
+                <th class="center">Thời gian</th>
+                <th class="num">Doanh số</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ngân hàng VIB</strong></td><td class="center">T8/2026</td><td class="num">5.799.600 đ</td></tr>
+              <tr><td><strong>CTCP Đào tạo &amp; Tư vấn BAC</strong></td><td class="center">T8/2026</td><td class="num">1.393.200 đ</td></tr>
+              <tr><td><strong>CTCP Đầu tư Nam Đại Phát</strong></td><td class="center">T9/2026</td><td class="num">7.986.600 đ</td></tr>
+              <tr><td><strong>Tập đoàn NovaGroup</strong></td><td class="center">T10/2026</td><td class="num">3.337.200 đ</td></tr>
+              <tr class="total-row">
+                <td>TỔNG CỘNG (4 ĐƠN)</td>
+                <td class="center">T8–T10</td>
+                <td class="num" style="color:var(--emerald);">18.516.600 VNĐ</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="sub-card">
+            <h3>Thu thập Data khách hàng</h3>
+            <ul class="clean">
+              <li><strong>Data cá nhân Mai (T11–T12):</strong> <strong>1.133 data</strong> (828 Chat + 305 Call).</li>
+              <li><strong>Data chung của team (T11):</strong> 840 data — riêng Mai làm <strong>290 data (nhiều nhất team)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <h3>Đóng góp cho công ty: Tự xây 2 Web hướng dẫn dùng chung</h3>
+          <div class="doc-item">
+            <strong>1. Trang Hướng dẫn Nhà tuyển dụng (NTD) HR1Jobs</strong><br />
+            Hướng dẫn tạo tài khoản, mua gói, đăng tin — gửi thẳng cho khách hàng tự xem và thao tác, giúp team đỡ tốn thời gian hướng dẫn lại.<br />
+            <a href="https://quynhmai01.github.io/huong-dan-ntd-sale-online/" target="_blank">quynhmai01.github.io/huong-dan-ntd-sale-online/ ↗</a>
+          </div>
+          <div class="doc-item" style="margin-bottom:0;">
+            <strong>2. Trang Quy trình triển khai Sale Online – Chốt đơn</strong><br />
+            Tổng hợp trọn bộ từ báo giá, chốt đơn, thanh toán đến làm báo cáo, kèm sẵn mẫu email &amp; biểu mẫu để cả team và nhân sự mới dùng chung.<br />
+            <a href="https://quynhmai01.github.io/chot-don-sale-online/" target="_blank">quynhmai01.github.io/chot-don-sale-online/ ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 7: SỰ KIỆN & TRƯỜNG HỌC -->
+    <section class="block" id="s7">
+      <div class="sec-head">
+        <span class="sec-badge">7</span>
+        <div>
+          <div class="sec-title">Sự kiện &amp; Kết nối trường học (EB)</div>
+          <div class="sec-sub">Chương trình hợp tác HUTECH, kết nối trường Đại học &amp; hoạt động nội bộ</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:10px;">Chương trình hợp tác HUTECH (4 đợt)</h3>
+          <table style="margin-bottom:0;">
+            <thead>
+              <tr>
+                <th>Đợt triển khai</th>
+                <th class="center">Vai trò</th>
+                <th class="num">Doanh thu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Đợt 1</strong> · T3/2026</td>
+                <td class="center"><span class="tag gray">Hỗ trợ</span></td>
+                <td class="num">161.700.000 đ</td>
+              </tr>
+              <tr>
+                <td><strong>Đợt 2</strong> · T5/2026</td>
+                <td class="center"><span class="tag blue">Host chính</span></td>
+                <td class="num">180.600.000 đ</td>
+              </tr>
+              <tr>
+                <td><strong>Đợt 3</strong> · T7/2026</td>
+                <td class="center"><span class="tag blue">Host chính</span></td>
+                <td class="num">16.200.000 đ</td>
+              </tr>
+              <tr>
+                <td><strong>Đợt 4</strong> · T10/2026</td>
+                <td class="center"><span class="tag blue">Host chính</span></td>
+                <td class="num">15.600.000 đ</td>
+              </tr>
+              <tr class="total-row">
+                <td>TỔNG 4 ĐỢT</td>
+                <td class="center">Host chính 3/4</td>
+                <td class="num">374.100.000 VNĐ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-card">
+          <h3>Kết nối trường Đại học &amp; Hoạt động khác</h3>
+          <ul class="clean">
+            <li><strong>Kick-off, Webinar / Workshop:</strong> 5–6 buổi (tính cả 4 đợt HUTECH là gần 10 buổi trong năm).</li>
+            <li><strong>Trường Đại học:</strong> Tham gia workshop và chương trình tại <strong>ĐH Nguyễn Tất Thành, ĐH Mở, ĐH Công Thương</strong> cùng khoảng <strong>11 buổi talkshow / sự kiện</strong>.</li>
+            <li><strong>Nội bộ công ty:</strong> Vinh danh Top tháng, các dịp lễ và hoạt động gắn kết nội bộ.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 8: KẾ HOẠCH & MỤC TIÊU 2027 -->
+    <section class="block" id="s8">
+      <div class="sec-head">
+        <span class="sec-badge">8</span>
+        <div>
+          <div class="sec-title">Kế hoạch &amp; Mục tiêu năm 2027</div>
+          <div class="sec-sub">Tăng Content · Xây kênh Threads mới · Bảng tự tính mục tiêu Headhunt &amp; Sales Online (Năm → Tháng)</div>
+        </div>
+      </div>
+
+      <!-- Hàng 1: Content & Threads -->
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="sub-card" style="border-top:3.5px solid var(--emerald);">
+          <h3>1. Ứng dụng AI sản xuất Content A–Z &amp; Tăng Traffic</h3>
+          <ul class="clean">
+            <li>Áp dụng <strong>AI xuyên suốt quy trình sản xuất từ A–Z</strong> và <strong>tự động hóa nhiều bước đăng bài</strong> để tối ưu thời gian thao tác thủ công.</li>
+            <li>Đẩy mạnh sản lượng bài viết đều đặn trên cả 3 brand (<strong>Holdings, Jobs, Tech</strong>) để kéo thêm traffic tự nhiên đổ về website.</li>
+            <li>Tiếp tục hoàn thiện <strong>Content Calendar HR1VN 2</strong> và tập trung các chủ đề có lượng tìm kiếm cao.</li>
+          </ul>
+        </div>
+
+        <div class="sub-card" style="border-top:3.5px solid var(--blue);">
+          <h3>2. Xây dựng kênh Social mới — Threads (2027)</h3>
+          <div class="callout green" style="margin-bottom:12px; font-size:13px;">
+            <strong>Tín hiệu thực tế từ Threads (23/12/2026):</strong> Chạy thử đạt TB <strong>2.700 lượt xem/bài</strong> và <strong>đã có 1 CV ứng viên 3 ngôn ngữ</strong> gửi thẳng qua email từ bài đăng Threads — apply vị trí <strong>Assistant to General Director (Chinese – English) | 20–30 triệu gross | Đồng Nai</strong>.
+          </div>
+          <ul class="clean">
+            <li><strong>Followers 2027:</strong> <span contenteditable="true" data-edit="th_follow">1.000 follow</span>.</li>
+            <li><strong>Traffic (Lượt xem) 1 năm:</strong> <span contenteditable="true" data-edit="th_traffic">500.000 lượt xem / năm</span>.</li>
+            <li><strong>KH/UV quan tâm:</strong> <span contenteditable="true" data-edit="th_leads">10 người / tháng</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Hàng 2: Headhunt & Sales Online Interactive Calculator -->
+      <div class="grid-2">
+        <div class="sub-card" style="border-top:3.5px solid var(--amber);">
+          <h3>3. Mục tiêu Headhunt 2027 <span style="font-weight:400;font-size:12.5px;color:var(--muted);">(Nhập số/năm → tự tính/tháng)</span></h3>
+          <div class="goal-row head">
+            <div>Chỉ tiêu</div>
+            <div style="text-align:right;">Mục tiêu / Năm</div>
+            <div style="text-align:right;">Cần đạt / Tháng</div>
+          </div>
+          <div class="goal-row">
+            <div>1. CV sent AH</div>
+            <input class="goal-input" type="number" min="0" data-key="hh_ah" value="108" />
+            <div class="goal-monthly" data-out="hh_ah">9 / tháng</div>
+          </div>
+          <div class="goal-row">
+            <div>2. CV sent Client</div>
+            <input class="goal-input" type="number" min="0" data-key="hh_client" value="84" />
+            <div class="goal-monthly" data-out="hh_client">7 / tháng</div>
+          </div>
+          <div class="goal-row">
+            <div>3. Số buổi Phỏng vấn</div>
+            <input class="goal-input" type="number" min="0" data-key="hh_iv" value="48" />
+            <div class="goal-monthly" data-out="hh_iv">4 / tháng</div>
+          </div>
+          <div class="goal-row">
+            <div>4. Offer Letter</div>
+            <input class="goal-input" type="number" min="0" data-key="hh_offer" value="12" />
+            <div class="goal-monthly" data-out="hh_offer">1 / tháng</div>
+          </div>
+          <div class="goal-row" style="margin-bottom:0;">
+            <div>5. KH thanh toán</div>
+            <input class="goal-input" type="number" min="0" data-key="hh_deal" value="12" />
+            <div class="goal-monthly" data-out="hh_deal">1 / tháng</div>
+          </div>
+        </div>
+
+        <div class="sub-card" style="border-top:3.5px solid #7c3aed;">
+          <h3>4. Mục tiêu Sales Online 2027 <span style="font-weight:400;font-size:12.5px;color:var(--muted);">(Nhập số/năm → tự tính/tháng)</span></h3>
+          <div class="goal-row head">
+            <div>Chỉ tiêu Sales Online</div>
+            <div style="text-align:right;">Mục tiêu / Năm</div>
+            <div style="text-align:right;">Cần đạt / Tháng</div>
+          </div>
+          <div class="goal-row">
+            <div>1. Số đơn hàng / khách chốt</div>
+            <input class="goal-input" type="number" min="0" data-key="so_deals" value="12" />
+            <div class="goal-monthly" data-out="so_deals">1 / tháng</div>
+          </div>
+          <div class="goal-row">
+            <div>2. Doanh số (Triệu VNĐ)</div>
+            <input class="goal-input" type="number" min="0" step="1" data-key="so_rev" value="24" />
+            <div class="goal-monthly" data-out="so_rev" data-unit="tr / tháng">2 tr / tháng</div>
+          </div>
+          <div class="goal-row" style="margin-bottom:0;">
+            <div>3. Data khách hàng thu thập</div>
+            <input class="goal-input" type="number" min="0" data-key="so_data" value="1200" />
+            <div class="goal-monthly" data-out="so_data">100 / tháng</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Active TOC highlight on scroll
+  const sections = document.querySelectorAll('section.block');
+  const navLinks = document.querySelectorAll('.toc-link');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-18% 0px -65% 0px' });
+  sections.forEach((sec) => observer.observe(sec));
+
+  // Auto-calculate monthly target (= ceil(yearly / 12)) + realtime save
+  const statusEl = document.getElementById('saveStatus');
+  function flashSaved() {
+    if (!statusEl) return;
+    statusEl.textContent = 'Đã lưu tự động ✓';
+    statusEl.style.color = '#059669';
+  }
+
+  const inputs = document.querySelectorAll('.goal-input');
+  function updateCalc(input, persist = true) {
+    const key = input.dataset.key;
+    const out = document.querySelector(`[data-out="${key}"]`);
+    const unit = out.dataset.unit || '/ tháng';
+    const val = parseFloat(input.value);
+    if (!isNaN(val) && val > 0) {
+      const m = Math.ceil(val / 12);
+      out.textContent = `${m} ${unit}`;
+      if (persist) {
+        localStorage.setItem('pr2026_' + key, input.value);
+        input.setAttribute('value', input.value);
+        flashSaved();
+      }
+    } else {
+      out.textContent = '— / tháng';
+      if (persist) {
+        localStorage.removeItem('pr2026_' + key);
+        input.setAttribute('value', '');
+      }
+    }
+  }
+  inputs.forEach((inp) => {
+    const saved = localStorage.getItem('pr2026_' + inp.dataset.key);
+    if (saved !== null) inp.value = saved;
+    updateCalc(inp, false);
+    inp.addEventListener('input', () => updateCalc(inp, true));
+  });
+
+  // Realtime auto-save for all contenteditable spans
+  const editables = document.querySelectorAll('[contenteditable="true"]');
+  editables.forEach((el, idx) => {
+    const key = 'pr2026_edit_' + (el.dataset.edit || idx);
+    const saved = localStorage.getItem(key);
+    if (saved !== null) el.textContent = saved;
+    el.addEventListener('input', () => {
+      localStorage.setItem(key, el.textContent);
+      flashSaved();
+    });
+  });
+
+  // Save updated HTML file directly with all current edits embedded
+  function saveHtmlFile() {
+    inputs.forEach((inp) => inp.setAttribute('value', inp.value));
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Performance Review 2026.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    if (statusEl) {
+      statusEl.textContent = 'Đã tải file HTML mới ✓';
+      statusEl.style.color = '#2563eb';
+    }
+  }
+</script>
+</body>
+</html>
